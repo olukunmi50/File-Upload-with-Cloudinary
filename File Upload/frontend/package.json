@@ -1,0 +1,25 @@
+{
+  "name": "file-upload-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for File Upload System with Cloudinary",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx http-server public -p 3000 -c-1",
+    "dev": "npx http-server public -p 3000 -c-1 -o",
+    "build": "echo 'Frontend is ready for deployment'",
+    "serve": "npx http-server public -p 3000"
+  },
+  "keywords": [
+    "file-upload",
+    "frontend",
+    "html",
+    "css",
+    "javascript",
+    "cloudinary"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

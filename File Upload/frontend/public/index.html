@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload with Cloudinary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 File Upload System</h1>
+            <p>Upload files to Cloudinary using our API</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'single-upload')">Single File</button>
+            <button class="tab-button" onclick="openTab(event, 'array-upload')">Multiple Files</button>
+            <button class="tab-button" onclick="openTab(event, 'fields-upload')">Multiple Fields</button>
+            <button class="tab-button" onclick="openTab(event, 'manage-files')">Manage Files</button>
+        </div>
+
+        <!-- Single File Upload -->
+        <div id="single-upload" class="tab-content active">
+            <div class="upload-section">
+                <h2>Single File Upload</h2>
+                <form id="single-form" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="single-file" name="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+                        <label for="single-file" class="file-input-label">
+                            <span class="file-input-text">Choose File</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="upload-btn">Upload Single File</button>
+                </form>
+                <div id="single-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+                <div id="single-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Array Upload -->
+        <div id="array-upload" class="tab-content">
+            <div class="upload-section">
+                <h2>Multiple Files (Array)</h2>
+                <form id="array-form" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="array-files" name="files" multiple accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+                        <label for="array-files" class="file-input-label">
+                            <span class="file-input-text">Choose Multiple Files</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="upload-btn">Upload Array of Files</button>
+                </form>
+                <div id="array-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+                <div id="array-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Multiple Fields Upload -->
+        <div id="fields-upload" class="tab-content">
+            <div class="upload-section">
+                <h2>Multiple Fields Upload</h2>
+                <form id="fields-form" enctype="multipart/form-data">
+                    <div class="field-group">
+                        <label>Documents:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="documents" name="documents" multiple accept=".pdf,.doc,.docx,.txt">
+                            <label for="documents" class="file-input-label">
+                                <span class="file-input-text">Choose Documents</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label>Images:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="images" name="images" multiple accept="image/*">
+                            <label for="images" class="file-input-label">
+                                <span class="file-input-text">Choose Images</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label>Videos:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="videos" name="videos" multiple accept="video/*">
+                            <label for="videos" class="file-input-label">
+                                <span class="file-input-text">Choose Videos</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="upload-btn">Upload Multiple Fields</button>
+                </form>
+                <div id="fields-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+                <div id="fields-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Manage Files -->
+        <div id="manage-files" class="tab-content">
+            <div class="upload-section">
+                <h2>Manage Files</h2>
+                
+                <div class="manage-section">
+                    <h3>Get File Details</h3>
+                    <div class="input-group">
+                        <input type="text" id="get-public-id" placeholder="Enter public_id">
+                        <button onclick="getFileDetails()" class="action-btn">Get Details</button>
+                    </div>
+                </div>
+
+                <div class="manage-section">
+                    <h3>Delete File</h3>
+                    <div class="input-group">
+                        <input type="text" id="delete-public-id" placeholder="Enter public_id">
+                        <button onclick="deleteFile()" class="delete-btn">Delete File</button>
+                    </div>
+                </div>
+
+                <div id="manage-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Uploaded Files Display -->
+        <div id="uploaded-files" class="uploaded-files">
+            <h3>Recently Uploaded Files</h3>
+            <div id="files-grid" class="files-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
